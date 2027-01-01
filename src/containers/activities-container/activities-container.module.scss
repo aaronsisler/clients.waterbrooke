@@ -44,12 +44,12 @@
     }
     &__images {
       display: grid;
-      grid-column-gap: $SMALL;
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
       justify-content: center;
       margin: $LARGE 0;
       padding: 0 $XXLARGE;
+      column-gap: $SMALL;
     }
     &__image {
       max-height: 350px;

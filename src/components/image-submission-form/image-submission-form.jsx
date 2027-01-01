@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 
 import { CLIENT_NAME } from "../../config";
@@ -30,10 +31,16 @@ const ImageSubmissionForm = () => {
   const [isSendButtonDisabled, setIsSendButtonDisabled] = useState(false);
   const [sendButtonText, setSendButtonText] = useState("Send It");
   const [emailSent, setEmailSent] = useState(false);
-  const { register, handleSubmit, watch, errors } = useForm({
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm({
     mode: "onBlur",
-    validationSchema: ImageUploadSchema,
+    resolver: yupResolver(ImageUploadSchema),
   });
+  const nameValue = useWatch({ control, name: "name" });
   if (emailSent) {
     return (
       <div className={styles.imageSubmissionForm}>
@@ -100,16 +107,15 @@ const ImageSubmissionForm = () => {
       {!isValidFileType && <FormError error={errorMessages.fileType} />}
       <textarea
         className={styles.imageSubmissionForm__message}
-        name="message"
         placeholder="Is there anything extra you'd like to tell us?"
-        ref={register}
+        {...register("message")}
         rows="4"
       />
       <input
         className={styles.imageSubmissionForm__button}
         disabled={
           isSendButtonDisabled ||
-          !watch("name") ||
+          !nameValue ||
           !rawFile ||
           !isValidFileType ||
           Object.keys(errors).length

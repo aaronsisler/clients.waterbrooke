@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 
 import { CLIENT_NAME } from "../../config";
@@ -23,10 +24,16 @@ const ApplicationSubmissionForm = () => {
   const [isSendButtonDisabled, setIsSendButtonDisabled] = useState(false);
   const [sendButtonText, setSendButtonText] = useState("Send It");
   const [emailSent, setEmailSent] = useState(false);
-  const { register, handleSubmit, watch, errors } = useForm({
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm({
     mode: "onBlur",
-    validationSchema: ApplicationSchema,
+    resolver: yupResolver(ApplicationSchema),
   });
+  const nameValue = useWatch({ control, name: "name" });
 
   if (emailSent) {
     return (
@@ -91,16 +98,15 @@ const ApplicationSubmissionForm = () => {
       </div>
       <textarea
         className={styles.applicationSubmissionForm__message}
-        name="message"
         placeholder="Is there anything extra you'd like to tell us?"
-        ref={register}
+        {...register("message")}
         rows="4"
       />
       <input
         className={styles.applicationSubmissionForm__button}
         disabled={
           isSendButtonDisabled ||
-          !watch("name") ||
+          !nameValue ||
           !rawFile ||
           Object.keys(errors).length
         }

@@ -5,7 +5,7 @@
 @media only screen {
   .imageSubmissionForm {
     display: grid;
-    grid-gap: $MEDIUM;
+    gap: $MEDIUM;
     margin-top: $LARGE;
     &__fileUpload {
       span {

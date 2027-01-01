@@ -9,7 +9,7 @@
     border-top: 1px solid $GRAY_200;
     &__links {
       display: grid;
-      grid-row-gap: $SMALL;
+      row-gap: $SMALL;
       margin-bottom: $MEDIUM;
       text-align: center;
     }

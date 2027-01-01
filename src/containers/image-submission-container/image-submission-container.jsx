@@ -10,7 +10,7 @@ const ImageSubmissionContainer = () => (
       To complete the application process, please upload a valid government
       issued form of identification.
     </p>
-    <p>Some examples include: Driver's License, Passport, Military</p>
+    <p>Some examples include: Driver&apos;s License, Passport, Military</p>
     <ImageSubmissionForm />
   </div>
 );

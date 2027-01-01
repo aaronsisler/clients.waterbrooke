@@ -19,7 +19,7 @@
     }
     &__content {
       display: grid;
-      grid-gap: $MEDIUM;
+      gap: $MEDIUM;
       padding: $MEDIUM $MEDIUM $XLARGE;
       &-link {
         @include button();

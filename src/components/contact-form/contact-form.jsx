@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { sendEmail } from "../../utils";
 import FormError from "../../atoms/form-error";
@@ -22,7 +23,9 @@ const ContactSchema = yup.object().shape({
       "is-phone-number",
       errorMessages.phoneNumber,
       (value) =>
-        value.trim() === "" || (value.match(/^[0-9]*$/) && value.length === 10)
+        !value ||
+        value.trim() === "" ||
+        (value.match(/^[0-9]*$/) && value.length === 10),
     ),
 });
 
@@ -33,12 +36,14 @@ const ContactForm = () => {
   const {
     register,
     handleSubmit,
-    watch,
-    errors = {},
+    control,
+    formState: { errors },
   } = useForm({
     mode: "onBlur",
-    validationSchema: ContactSchema,
+    resolver: yupResolver(ContactSchema),
   });
+  const nameValue = useWatch({ control, name: "name" });
+  const emailAddressValue = useWatch({ control, name: "emailAddress" });
 
   if (emailSent) {
     return (
@@ -100,17 +105,16 @@ const ContactForm = () => {
       {errors?.phoneNumber && <FormError error={errorMessages.phoneNumber} />}
       <textarea
         className={styles.contactForm__message}
-        name="message"
         placeholder="What's on your mind?"
-        {...register}
+        {...register("message")}
         rows="4"
       />
       <input
         className={styles.contactForm__button}
         disabled={
           isSendButtonDisabled ||
-          !watch("name") ||
-          !watch("emailAddress") ||
+          !nameValue ||
+          !emailAddressValue ||
           Object.keys(errors).length
         }
         type="submit"

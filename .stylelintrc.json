@@ -1,6 +1,6 @@
 {
   "extends": [
-    "stylelint-config-rational-order-fix",
+    "stylelint-config-rational-order",
     "stylelint-config-recommended-scss"
   ],
   "plugins": ["stylelint-order", "stylelint-config-rational-order/plugin"],
@@ -23,7 +23,6 @@
     ],
     "rule-empty-line-before": "never",
     "block-no-empty": null,
-    "declaration-colon-newline-after": null,
     "order/order": [
       {
         "type": "at-rule",
