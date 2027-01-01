@@ -1,14 +1,18 @@
 module.exports = {
+  output: "export",
   distDir: "../build",
   trailingSlash: true,
   images: {
     loader: "imgix",
     path: "/",
-    domains: [
-      "cdn-e-and-b-solutions.s3.amazonaws.com",
-      "cdn-e-and-b-solutions.s3.amazonaws.com/waterbrooke",
-      "beta.waterbrooke.net",
-      "waterbrooke.net",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn-e-and-b-solutions.s3.amazonaws.com",
+        pathname: "/**",
+      },
+      { protocol: "https", hostname: "beta.waterbrooke.net" },
+      { protocol: "https", hostname: "waterbrooke.net" },
     ],
   },
 };

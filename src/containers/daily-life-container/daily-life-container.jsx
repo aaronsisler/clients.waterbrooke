@@ -69,10 +69,10 @@ const DailyLifeContainer = () => (
       <div className={styles.dailyLifeContainer__topic}>
         <h2 className={styles.dailyLifeContainer__topicTitle}>Amenities</h2>
         <p className={styles.dailyLifeContainer__topicContent}>
-          We strive to bring your loved one's interests to life through programs
-          and outings that reflect their talents and personalities, while also
-          offering new experiences that will challenge them and keep them
-          mentally healthy. From wellness programs to cultural and social
+          We strive to bring your loved one&apos;s interests to life through
+          programs and outings that reflect their talents and personalities,
+          while also offering new experiences that will challenge them and keep
+          them mentally healthy. From wellness programs to cultural and social
           events, there are opportunities for everyone to be involved.&nbsp;
           <Hyperlink href="/amenities" title="Learn More" />
         </p>

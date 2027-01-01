@@ -6,18 +6,18 @@ import styles from "./input.module.scss";
 
 const Input = ({ hasError, label, name, registerProp }) => (
   <div className={styles.input}>
-    <input name={name} {...registerProp(name)} type="text" />
+    <input {...registerProp(name)} type="text" />
     <label
       htmlFor={name}
       className={cn(
         styles.input__label,
-        hasError ? styles.input__labelError : ""
+        hasError ? styles.input__labelError : "",
       )}
     >
       <span
         className={cn(
           styles.input__span,
-          hasError ? styles.input__labelSpan : ""
+          hasError ? styles.input__labelSpan : "",
         )}
       >
         {label}

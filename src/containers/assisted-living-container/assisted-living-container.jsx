@@ -68,7 +68,7 @@ const AssistedLivingContainer = () => (
       </ul>
       <hr />
       <h2 className={styles.assistedLivingContainer__listTitle}>
-        What we don't cover
+        What we don&apos;t cover
       </h2>
       <ul className={styles.assistedLivingContainer__list}>
         {notCoveredServices.map((service, index) => (
